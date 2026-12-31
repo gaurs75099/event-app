@@ -1,0 +1,102 @@
+[
+  {
+    "id": "evt-001",
+    "title": "Dubai Tech Meetup",
+    "category": "Tech",
+    "date": "2027-09-15T18:00:00Z",
+    "location": "Dubai Internet City",
+    "attendeeCount": 142,
+    "hostName": "GDG Dubai",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80",
+    "description": "An evening of talks, demos, and community networking for builders and technology leaders.",
+    "attendees": [
+      "Sara Khan",
+      "Omar Ali",
+      "Maya Chen",
+      "Leo Martin"
+    ],
+    "coordinates": {
+      "latitude": 25.095,
+      "longitude": 55.16
+    }
+  },
+  {
+    "id": "evt-002",
+    "title": "Sunset Beach Run",
+    "category": "Sports",
+    "date": "2027-10-03T16:30:00Z",
+    "location": "JBR Beach",
+    "attendeeCount": 88,
+    "hostName": "Dubai Runners",
+    "imageUrl": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=80",
+    "description": "A social 5K run followed by a sunset cooldown and refreshments.",
+    "attendees": [
+      "Nora Sam",
+      "David Rose",
+      "Asha Patel"
+    ],
+    "coordinates": {
+      "latitude": 25.079,
+      "longitude": 55.133
+    }
+  },
+  {
+    "id": "evt-003",
+    "title": "Rooftop Jazz Night",
+    "category": "Music",
+    "date": "2027-11-12T19:30:00Z",
+    "location": "Al Seef",
+    "attendeeCount": 64,
+    "hostName": "Local Sounds",
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80",
+    "description": "Live jazz, skyline views, and a relaxed community evening.",
+    "attendees": [
+      "Iris Wong",
+      "Sam Turner",
+      "Yara Noor"
+    ],
+    "coordinates": {
+      "latitude": 25.26,
+      "longitude": 55.305
+    }
+  },
+  {
+    "id": "evt-004",
+    "title": "Street Food Social",
+    "category": "Food",
+    "date": "2027-12-05T17:00:00Z",
+    "location": "Dubai Design District",
+    "attendeeCount": 116,
+    "hostName": "Taste Collective",
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80",
+    "description": "Taste dishes from local makers and meet fellow food lovers.",
+    "attendees": [
+      "Amir Said",
+      "Lina Park",
+      "Chris Bell"
+    ],
+    "coordinates": {
+      "latitude": 25.186,
+      "longitude": 55.3
+    }
+  },
+  {
+    "id": "evt-005",
+    "title": "Community Art Workshop",
+    "category": "Other",
+    "date": "2026-06-10T14:00:00Z",
+    "location": "Alserkal Avenue",
+    "attendeeCount": 35,
+    "hostName": "Art Circle",
+    "imageUrl": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1200&q=80",
+    "description": "A hands-on workshop for all skill levels, with shared materials provided.",
+    "attendees": [
+      "Zara Ali",
+      "Tom Reed"
+    ],
+    "coordinates": {
+      "latitude": 25.142,
+      "longitude": 55.225
+    }
+  }
+]

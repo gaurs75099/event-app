@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "event-app",
+    "name": "Community Events",
     "slug": "event-app",
+    "scheme": "eventsapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-router",
+      ["expo-image-picker", { "cameraPermission": false, "microphonePermission": false, "photosPermission": "Choose a cover for your event." }],
+      ["expo-location", { "locationWhenInUsePermission": "Find nearby events or mark your event venue." }]
+    ]
   }
 }

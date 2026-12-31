@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Local configuration and submission archive
+.env
+/CommunityEvents.zip
