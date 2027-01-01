@@ -1,8 +1,9 @@
-import { CalendarButton, AttendeeChat } from '../../components/EventActions';
+import { EventConversation } from '../../components/EventConversation';
+import { CalendarButton } from '../../components/EventActions';
 import { ErrorState } from '../../components/States';
 import { EventCover } from '../../components/EventCover';
 import { Link, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useEvents } from '../../store/EventsContext';
 import { useRsvp } from '../../store/RsvpContext';
 import { formatDateTime } from '../../utils/date';
@@ -20,7 +21,7 @@ export default function EventDetailScreen() {
     name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase());
 
   return (
-    <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" style={styles.page} contentContainerStyle={styles.content}>
+    <EventConversation key={event.id} event={event} attending={isRsvped}>
       <EventCover event={event} height={280} />
       <View style={styles.card}>
         <Text style={styles.category}>{event.category}</Text>
@@ -42,14 +43,13 @@ export default function EventDetailScreen() {
         </Link>
         <Text style={styles.sectionTitle}>Attendees</Text>
         <View style={styles.attendees}>{isRsvped && <Text style={styles.muted}>You</Text>}{initials.length ? initials.map((initial, index) => <View key={`${initial}-${index}`} accessibilityLabel={event.attendees?.[index]} accessible style={styles.attendee}><Text style={styles.attendeeText}>{initial}</Text></View>) : <Text style={styles.muted}>{event.attendeeCount ? 'Private guest list' : isRsvped ? '' : 'Be the first to RSVP.'}</Text>}</View>
-        {isRsvped ? <AttendeeChat key={event.id} event={event} /> : <Text style={styles.muted}>RSVP to join attendee chat.</Text>}
+        {!isRsvped && <Text style={styles.muted}>RSVP to join attendee chat.</Text>}
       </View>
-    </ScrollView>
+    </EventConversation>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#f6f7fb' }, content: { paddingBottom: 40 },
 
   card: { maxWidth: 760, width: '100%', alignSelf: 'center', backgroundColor: '#fff', padding: 24, marginTop: -24, borderRadius: 24 },
   category: { color: '#6c5ce7', fontWeight: '700', textTransform: 'uppercase' }, title: { fontSize: 30, fontWeight: '800', color: '#17202a', marginVertical: 8 },

@@ -48,3 +48,16 @@ test('a pinned venue shows a confirmation and a separate remove action', async (
   await fireEvent.press(screen.getByLabelText('Remove venue pin'));
   expect(setPoint).toHaveBeenCalledWith(undefined);
 });
+
+test('disabled location services show guidance before any GPS read', async () => {
+  (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ granted: true });
+  (Location.hasServicesEnabledAsync as jest.Mock).mockResolvedValue(false);
+  const setPoint = jest.fn();
+  await render(<LocationButton label="Nearby" setPoint={setPoint} />);
+  await fireEvent.press(screen.getByText('Nearby'));
+  await fireEvent.press(screen.getByText('Use my location'));
+  expect(await screen.findByText(/Turn on device location services/)).toBeTruthy();
+  expect(screen.getByText('Try again')).toBeTruthy();
+  expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+  expect(setPoint).not.toHaveBeenCalled();
+});

@@ -35,7 +35,7 @@ async function main() {
   } catch { /* No matching development server. */ }
   if (needsInstall()) {
     console.log('Installing locked dependencies...');
-    run([process.env.npm_execpath, 'ci', '--legacy-peer-deps', '--no-audit', '--no-fund']);
+    run([process.env.npm_execpath, 'ci', '--no-audit', '--no-fund']);
   }
   run([require.resolve('expo/bin/cli'), 'start', '--port', String(port), ...process.argv.slice(2)]);
 }

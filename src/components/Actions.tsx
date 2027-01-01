@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Linking, Modal, Platform, Pressable, Text, View } from 'react-native';
 import * as Location from 'expo-location';
+import { locationErrorCode, LocationTimeout, resolvePosition } from '../utils/location';
 import { Point } from '../types';
 
 export function Action({ label, onPress, disabled, primary }: {
@@ -23,13 +24,26 @@ export function LocationButton({ label, point, setPoint, venue = false }: {
   const [error, setError] = useState('');
   const [blocked, setBlocked] = useState(false);
 
+  const request = useRef<symbol | null>(null);
+  useEffect(() => () => { request.current = null; }, []);
+
+  function dismiss() {
+    request.current = null;
+    setVisible(false);
+    setBusy(false);
+  }
+
   async function locate() {
+    if (request.current) return;
+    const token = Symbol();
+    request.current = token;
+    const active = () => request.current === token;
     setBusy(true);
     setError('');
     setBlocked(false);
-    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const permission = await Location.requestForegroundPermissionsAsync();
+      if (!active()) return;
       if (!permission.granted) {
         setBlocked(!permission.canAskAgain);
         setError(Platform.OS === 'web' ? 'Location is off. Allow it in site settings and retry.'
@@ -37,22 +51,36 @@ export function LocationButton({ label, point, setPoint, venue = false }: {
         return;
       }
       if (Platform.OS !== 'web' && !await Location.hasServicesEnabledAsync()) {
+        if (!active()) return;
         setError('Turn on device location services and try again.');
         return;
       }
-      const { coords } = await Promise.race([
-        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
-        new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error('Timeout')), 15000);
-        }),
-      ]);
+      if (!active()) return;
+      const coords = await resolvePosition(Platform.OS === 'android' && !venue, active);
+      if (!active() || !coords) return;
       setPoint({ latitude: coords.latitude, longitude: coords.longitude });
       setVisible(false);
-    } catch {
-      setError('Could not find your location. Check GPS or browser settings and retry.');
+    } catch (cause) {
+      if (!active()) return;
+      const code = locationErrorCode(cause);
+      if (/UNAUTHORIZED|PERMISSION/.test(code) || code === '1') {
+        setBlocked(true);
+        setError(Platform.OS === 'web' ? 'Location is off. Allow it in site settings and retry.'
+          : 'Allow location access while using the app, then retry.');
+      } else if (/SETTINGS|CANCELLED/.test(code)) {
+        setError('Check device location settings and try again.');
+      } else if (cause instanceof LocationTimeout || code === '3') {
+        setError('Location took too long. Move near a window or outdoors and retry.');
+      } else {
+        setError(Platform.OS === 'android'
+          ? 'Location unavailable. Check Location and Google Location Accuracy in Android settings, then retry.'
+          : 'Could not find your location. Check location settings and retry.');
+      }
     } finally {
-      clearTimeout(timer);
-      setBusy(false);
+      if (active()) {
+        request.current = null;
+        setBusy(false);
+      }
     }
   }
 
@@ -91,7 +119,7 @@ export function LocationButton({ label, point, setPoint, venue = false }: {
       setBlocked(false);
       setVisible(true);
     }} />
-    <Modal transparent visible={visible} animationType="fade" onRequestClose={() => { if (!busy) setVisible(false); }}>
+    <Modal transparent visible={visible} animationType="fade" onRequestClose={dismiss}>
       <View style={{ flex: 1, backgroundColor: '#10112a99', justifyContent: 'center', padding: 20 }}>
         <View accessibilityViewIsModal style={{ alignSelf: 'center', width: '100%', maxWidth: 420,
           backgroundColor: 'white', borderRadius: 24, padding: 24, gap: 16 }}>
@@ -100,12 +128,12 @@ export function LocationButton({ label, point, setPoint, venue = false }: {
           </Text>
           <Text style={{ lineHeight: 22, color: '#484961' }}>{venue
             ? 'Use your current coordinates as the venue. They will be saved with this event on this device. Only continue if you are at the venue.'
-            : 'We use your location once to show events within 10 km. Your position stays in memory while this filter is active. No background tracking.'}</Text>
+            : 'We use your current or recent location to find events within 10 km. No background tracking.'}</Text>
           {!!error && <Text accessibilityRole="alert" style={{ color: '#a32038' }}>{error}</Text>}
           {blocked && Platform.OS !== 'web' && <Action label="Open settings" onPress={() =>
             Linking.openSettings().catch(() => setError('Open device settings and enable location for this app.'))} />}
-          <Action primary disabled={busy} label={busy ? 'Locating...' : 'Use my location'} onPress={locate} />
-          <Action label="Not now" disabled={busy} onPress={() => setVisible(false)} />
+          <Action primary disabled={busy} label={busy ? 'Locating...' : error ? 'Try again' : 'Use my location'} onPress={locate} />
+          <Action label={busy ? 'Cancel' : 'Not now'} onPress={dismiss} />
         </View>
       </View>
     </Modal>

@@ -4,7 +4,7 @@ A small Expo SDK 58 app for discovering local events and saving RSVPs across lau
 
 ## Run locally
 
-Use Node 24 with npm. On Windows double-click **Start-Events.cmd**. On any supported system run **npm start**. The launcher installs missing or outdated locked packages with npm ci --legacy-peer-deps, then starts Expo. It reuses the same project's running Metro server on port 8081. If another app occupies that port, set RCT_METRO_PORT to a free port. The first install needs internet access unless npm has cached the packages.
+Use Node 24 with npm. On Windows double-click **Start-Events.cmd**. On any supported system run **npm start**. The launcher installs missing or outdated locked packages with `npm ci`, then starts Expo. It reuses the same project's running Metro server on port 8081. If another app occupies that port, set RCT_METRO_PORT to a free port. The first install needs internet access unless npm has cached the packages.
 
 - Web - press w or run `npm run web`.
 - Android - start an Android emulator and run `npm run android`.
@@ -18,6 +18,10 @@ Search by title, host or venue. Swipe the category row to see all options. Selec
 Web links use `/event/evt-001`. Configure static hosting to rewrite route requests to index.html. Native links use `eventsapp://event/evt-001`. Try an unknown ID to see the missing-event state.
 
 [Discover](screenshots/current-discover.png) | [Details](screenshots/current-detail.png) | [My Events](screenshots/current-mine.png) | [Host](screenshots/current-host.png) | [Tablet](screenshots/current-tablet.png)
+
+## Architecture
+
+[High-level design](docs/HLD.md) covers system boundaries, data flow and trade-offs. [Low-level design](docs/LLD.md) covers storage contracts, RSVP and chat sequences, keyboard behavior and failure handling.
 
 ## Technical decisions
 
